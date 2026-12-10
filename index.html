@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta con tus emociones</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Conecta</div>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#emociones">Emociones</a>
+        <a href="#consejos">¿Qué puedo hacer?</a>
+        <a href="#escuela">Vida escolar</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#test">Test</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="hero-text">
+        <span class="etiqueta">UN ESPACIO PARA TI</span>
+        <h1>¡Todas tus emociones tienen un lugar!</h1>
+        <p>
+            Ser estudiante no siempre es fácil. Hay días buenos,
+            días difíciles y momentos en los que ni siquiera sabemos
+            qué estamos sintiendo.
+        </p>
+        <p>
+            Este espacio es para conocerte, entender tus emociones
+            y aprender a manejarlas.
+        </p>
+        <audio controls>
+  <source src="audio.mp4" type="audio/mpeg">
+ 
+  Tu navegador no soporta el elemento de audio.
+</audio>
+        <a href="#emociones" class="boton">Conoce tus emociones</a>
+    </div>
+
+    <div class="hero-img">
+        <div class="circulo">♡</div>
+        <h2>Está bien sentir.</h2>
+        <p>Lo importante es aprender a escucharte.</p>
+    </div>
+</section>
+
+<!-- EMOCIONES -->
+<section class="seccion" id="emociones">
+    <h2>Conoce tus emociones</h2>
+    <p class="subtitulo">
+        Cada emoción tiene algo que decirte. Aprende a reconocerlas.
+    </p>
+
+    <div class="grid-emociones">
+
+        <div class="card alegria">
+            <div class="emoji"></div>
+            <img src="alegria.jpeg" alt="Emoción de alegría">
+            <h3>Alegría</h3>
+            <p>Cuando te sientes feliz, emocionado o satisfecho.</p>
+            <button onclick="mostrarEmocion('alegria')">Conocer más</button>
+        </div>
+
+        <div class="card tristeza">
+            <div class="emoji"></div>
+            <img src="tristeza.jpeg" alt="Tristeza">
+            <h3>Tristeza</h3>
+            <p>Cuando algo te duele, te decepciona o te hace sentir mal.</p>
+            <button onclick="mostrarEmocion('tristeza')">Conocer más</button>
+        </div>
+
+        <div class="card enojo">
+            <div class="emoji"></div>
+            <img src="enojo.jpeg" alt="Ira">
+            <h3>Ira</h3>
+            <p>Cuando algo te molesta, parece injusto o te hace perder la paciencia.</p>
+            <button onclick="mostrarEmocion('enojo')">Conocer más</button>
+        </div>
+
+        <div class="card miedo">
+            <div class="emoji"></div>
+            <img src="miedo.jpeg" alt="Miedo">
+            <h3>Miedo</h3>
+            <p>Cuando sientes inseguridad o preocupación ante algo desconocido.</p>
+            <button onclick="mostrarEmocion('miedo')">Conocer más</button>
+        </div>
+
+        <div class="card ansiedad">
+            <div class="emoji"></div>
+            <img src="ansiedad.jpeg" alt="Ansiedad">
+            <h3>Ansiedad</h3>
+            <p>Cuando tienes muchas preocupaciones sobre lo que puede pasar.</p>
+            <button onclick="mostrarEmocion('ansiedad')">Conocer más</button>
+        </div>
+
+        <div class="card frustracion">
+            <div class="emoji"></div>
+            <img src="frustracion.jpeg" alt="Frustración">
+            <h3>Frustración</h3>
+            <p>Cuando algo no sale como esperabas o te cuesta conseguirlo.</p>
+            <button onclick="mostrarEmocion('frustracion')">Conocer más</button>
+        </div>
+
+    </div>
+
+    <div id="resultado-emocion" class="resultado">
+        <h3>Explora tus emociones</h3>
+        <p>Selecciona una emoción para conocerla mejor.</p>
+    </div>
+</section>
+
+<!-- SECCIÓN INTERACTIVA -->
+<section id="actividades-interactivas" class="interactivo">
+
+    <div class="interactivo-encabezado">
+        <span>ESPACIO PARA ESTUDIANTES</span>
+        <h2>¡Participa y conoce tus emociones!</h2>
+        <p>
+            Aprende a reconocer lo que sientes mediante actividades,
+            preguntas y situaciones de la vida escolar.
+        </p>
+    </div>
+
+    <!-- 1. COMO TE SIENTES HOY -->
+    <div class="interactivo-bloque">
+        <h3>1. ¿Cómo te sientes hoy?</h3>
+        <p>Selecciona la emoción que más se parece a cómo te sientes en este momento.</p>
+
+        <div class="emociones-selector">
+            <button class="opcion-emocion" onclick="elegirEmocion('alegria')">Alegría</button>
+            <button class="opcion-emocion" onclick="elegirEmocion('tristeza')">Tristeza</button>
+            <button class="opcion-emocion" onclick="elegirEmocion('enojo')">Ira</button>
+            <button class="opcion-emocion" onclick="elegirEmocion('miedo')">Miedo</button>
+            <button class="opcion-emocion" onclick="elegirEmocion('ansiedad')">Ansiedad</button>
+            <button class="opcion-emocion" onclick="elegirEmocion('frustracion')">Frustración</button>
+        </div>
+
+        <div id="respuesta-emocion" class="resultado-interactivo" aria-live="polite">
+            Aquí aparecerá un mensaje de acuerdo con la emoción que elijas.
+        </div>
+    </div>
+
+    <!-- 2. TEST DE EMOCIONES -->
+    <div class="interactivo-bloque">
+        <h3>2. Test: conoce tus emociones</h3>
+        <p>Lee cada pregunta y selecciona la respuesta que más se acerque a lo que harías.</p>
+
+        <div class="pregunta-test">
+            <label for="pregunta1">1. Cuando tienes que exponer frente al grupo, ¿qué sientes?</label>
+            <select id="pregunta1">
+                <option value="">Selecciona una respuesta</option>
+                <option value="miedo">Nervios o preocupación</option>
+                <option value="ansiedad">Muchas preocupaciones</option>
+                <option value="frustracion">Dificultad para expresarme</option>
+            </select>
+        </div>
+
+        <div class="pregunta-test">
+            <label for="pregunta2">2. Cuando recibes una buena noticia, ¿cómo reaccionas?</label>
+            <select id="pregunta2">
+                <option value="">Selecciona una respuesta</option>
+                <option value="alegria">Me siento feliz</option>
+                <option value="tristeza">Me cuesta disfrutar el momento</option>
+                <option value="ansiedad">Me preocupo por lo que sigue</option>
+            </select>
+        </div>
+
+        <div class="pregunta-test">
+            <label for="pregunta3">3. Si un compañero hace algo que te molesta, ¿qué sientes?</label>
+            <select id="pregunta3">
+                <option value="">Selecciona una respuesta</option>
+                <option value="enojo">Enojo</option>
+                <option value="tristeza">Tristeza</option>
+                <option value="frustracion">Frustración</option>
+            </select>
+        </div>
+
+        <div class="pregunta-test">
+            <label for="pregunta4">4. Cuando esperas un evento importante, ¿qué sientes?</label>
+            <select id="pregunta4">
+                <option value="">Selecciona una respuesta</option>
+                <option value="ansiedad">Preocupación por lo que sucederá</option>
+                <option value="miedo">Miedo a lo desconocido</option>
+                <option value="alegria">Felicidad por lo que viene</option>
+                <option value="frustracion">Frustración por la espera</option>
+            </select>
+        </div>
+
+        <button class="boton-interactivo" onclick="calcularTest()">Ver mis resultados</button>
+
+        <div id="resultado-test" class="resultado-interactivo" aria-live="polite"></div>
+    </div>
+
+    <!-- 3. SITUACIONES ESCOLARES -->
+    <div class="interactivo-bloque">
+        <h3>3. ¿Qué emoción podrías sentir?</h3>
+        <p>Lee las situaciones y selecciona la emoción que podría aparecer.</p>
+
+        <div class="situacion">
+            <h4>Situación 1</h4>
+            <p>Estudiaste mucho para un examen, pero recibiste una calificación menor a la que esperabas.</p>
+
+            <select id="situacion1">
+                <option value="">Selecciona una emoción</option>
+                <option value="alegria">Alegría</option>
+                <option value="tristeza">Tristeza</option>
+                <option value="enojo">Ira</option>
+                <option value="miedo">Miedo</option>
+                <option value="ansiedad">Ansiedad</option>
+                <option value="frustracion">Frustración</option>
+            </select>
+        </div>
+
+        <div class="situacion">
+            <h4>Situación 2</h4>
+            <p>Tu profesor anuncia que mañana tendrás que participar en una actividad nueva.</p>
+
+            <select id="situacion2">
+                <option value="">Selecciona una emoción</option>
+                <option value="alegria">Alegría</option>
+                <option value="tristeza">Tristeza</option>
+                <option value="enojo">Ira</option>
+                <option value="miedo">Miedo</option>
+                <option value="ansiedad">Ansiedad</option>
+                <option value="frustracion">Frustración</option>
+            </select>
+        </div>
+
+        <div class="situacion">
+            <h4>Situación 3</h4>
+            <p>Un compañero te apoya cuando tienes dificultades con una tarea.</p>
+
+            <select id="situacion3">
+                <option value="">Selecciona una emoción</option>
+                <option value="alegria">Alegría</option>
+                <option value="tristeza">Tristeza</option>
+                <option value="enojo">Ira</option>
+                <option value="miedo">Miedo</option>
+                <option value="ansiedad">Ansiedad</option>
+                <option value="frustracion">Frustración</option>
+            </select>
+        </div>
+
+        <button class="boton-interactivo" onclick="revisarSituaciones()">Comprobar respuestas</button>
+
+        <div id="resultado-situaciones" class="resultado-interactivo" aria-live="polite"></div>
+
+        <p class="nota-test">
+            Una misma situación puede provocar emociones diferentes en cada persona.
+        </p>
+    </div>
+
+    <!-- 4. DIARIO EMOCIONAL -->
+    <div class="interactivo-bloque">
+        <h3>4. Mi diario emocional</h3>
+        <p>Dedica unos minutos a reflexionar sobre cómo fue tu día.</p>
+
+        <label for="diario-emocion">¿Qué emoción sentiste hoy?</label>
+
+        <select id="diario-emocion">
+            <option value="">Selecciona una emoción</option>
+            <option value="Alegría">Alegría</option>
+            <option value="Tristeza">Tristeza</option>
+            <option value="Ira">Ira</option>
+            <option value="Miedo">Miedo</option>
+            <option value="Ansiedad">Ansiedad</option>
+            <option value="Frustración">Frustración</option>
+        </select>
+
+        <label for="diario-texto">¿Qué pasó durante tu día?</label>
+        <textarea id="diario-texto" rows="4"
+            placeholder="Escribe aquí lo que quieras reflexionar..."></textarea>
+
+        <label for="diario-aprendizaje">¿Qué aprendiste de lo que sentiste?</label>
+        <textarea id="diario-aprendizaje" rows="3"
+            placeholder="Escribe tu reflexión..."></textarea>
+
+        <button class="boton-interactivo" onclick="mostrarReflexion()">Terminar reflexión</button>
+        <button class="boton-secundario" onclick="limpiarDiario()">Limpiar diario</button>
+
+        <div id="resultado-diario" class="resultado-interactivo" aria-live="polite"></div>
+    </div>
+
+    <!-- 5. JUEGO DE EMOCIONES -->
+    <div class="interactivo-bloque">
+        <h3>5. Juego: relaciona la emoción</h3>
+        <p>Lee la situación y elige la emoción que mejor podría representarla.</p>
+
+        <div class="juego-pregunta">
+            <h4 id="texto-juego">Situación: logras una meta por la que trabajaste mucho.</h4>
+
+            <select id="respuesta-juego">
+                <option value="">Selecciona una emoción</option>
+                <option value="alegria">Alegría</option>
+                <option value="tristeza">Tristeza</option>
+                <option value="enojo">Ira</option>
+                <option value="miedo">Miedo</option>
+                <option value="ansiedad">Ansiedad</option>
+                <option value="frustracion">Frustración</option>
+            </select>
+
+            <button class="boton-interactivo" onclick="comprobarJuego()">Comprobar</button>
+
+            <div id="resultado-juego" class="resultado-interactivo" aria-live="polite"></div>
+
+            <button class="boton-secundario" onclick="siguienteJuego()">Siguiente situación</button>
+        </div>
+    </div>
+
+</section>
+
+<!-- CONSEJOS -->
+<section class="consejos" id="consejos">
+    <h2>¿Qué puedo hacer si me siento...?</h2>
+    <p class="subtitulo">No tienes que resolver todo de golpe. Puedes comenzar con pequeños pasos.</p>
+
+    <div class="consejo-item">
+        <h3>😢 Triste</h3>
+        <ul>
+            <li>Habla con alguien en quien confíes.</li>
+            <li>Permítete expresar lo que estás sintiendo.</li>
+            <li>Escucha música que te ayude a relajarte.</li>
+            <li>Haz alguna actividad que disfrutes.</li>
+        </ul>
+    </div>
+
+    <div class="consejo-item">
+        <h3>😠 Enojado</h3>
+        <ul>
+            <li>Haz una pausa antes de responder.</li>
+            <li>Respira lentamente varias veces.</li>
+            <li>Aléjate un momento de la situación si es posible.</li>
+            <li>Explica lo que te molestó sin lastimar a los demás.</li>
+        </ul>
+    </div>
+
+    <div class="consejo-item">
+        <h3>😰 Ansioso o preocupado</h3>
+        <ul>
+            <li>Organiza tus pendientes en pequeñas tareas.</li>
+            <li>Concéntrate en lo que puedes hacer ahora.</li>
+            <li>Prueba un ejercicio de respiración.</li>
+            <li>Habla con un adulto de confianza si la preocupación continúa.</li>
+        </ul>
+    </div>
+
+    <div class="consejo-item">
+        <h3>😨 Con miedo</h3>
+        <ul>
+            <li>Identifica qué situación te está preocupando.</li>
+            <li>Busca información para entender mejor lo que sucede.</li>
+            <li>Pide compañía o apoyo a alguien de confianza.</li>
+            <li>Recuerda que no tienes que enfrentarlo todo a solas.</li>
+        </ul>
+    </div>
+
+    <div class="consejo-item">
+        <h3>😣 Frustrado</h3>
+        <ul>
+            <li>Date un descanso y vuelve a intentarlo después.</li>
+            <li>Divide el problema en pasos más pequeños.</li>
+            <li>Reconoce lo que ya has conseguido.</li>
+            <li>Recuerda que equivocarte también es aprender.</li>
+        </ul>
+    </div>
+
+    <div class="consejo-item">
+        <h3>😊 Feliz</h3>
+        <ul>
+            <li>Disfruta el momento.</li>
+            <li>Comparte tu alegría con alguien.</li>
+            <li>Guarda recuerdos de las cosas que te hacen feliz.</li>
+            <li>Agradece los pequeños logros de tu día.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- VIDA ESCOLAR -->
+<section class="seccion escolar" id="escuela">
+    <h2>Las emociones también están en la escuela</h2>
+    <p class="subtitulo">Algunas situaciones que vivimos como estudiantes.</p>
+
+    <div class="grid-emociones">
+        <div class="situacion">
+            <h3>📚 Exámenes y tareas</h3>
+            <p>¿Sientes que tienes demasiadas cosas por hacer?</p>
+            <p>Organiza tu tiempo, comienza por una actividad y toma descansos.</p>
+        </div>
+
+        <div class="situacion">
+            <h3>👥 Problemas con compañeros</h3>
+            <p>¿Tuviste un malentendido o una discusión?</p>
+            <p>Habla con respeto y busca apoyo de un maestro si lo necesitas.</p>
+        </div>
+
+        <div class="situacion">
+            <h3>🎤 Exponer frente al grupo</h3>
+            <p>¿Te da miedo hablar frente a todos?</p>
+            <p>Practica antes, prepara tus ideas y recuerda que no necesitas hacerlo perfecto.</p>
+        </div>
+
+        <div class="situacion">
+            <h3>🏠 Problemas personales</h3>
+            <p>¿Algo que pasa fuera de la escuela afecta tu día?</p>
+            <p>Busca a alguien de confianza con quien puedas hablar. No tienes que cargar con todo a solas.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ACTIVIDADES -->
+<section class="actividades" id="actividades">
+    <h2>Actividades para conectar contigo</h2>
+    <p class="subtitulo">Pequeñas actividades que puedes realizar cuando necesites una pausa.</p>
+
+    <div class="actividad">
+        <h3>🌿 Ejercicio de respiración</h3>
+        <p>Inhala suavemente durante 4 segundos, exhala durante 6 segundos y repite algunas veces, sin forzarte.</p>
+    </div>
+
+    <div class="actividad">
+        <h3>📝 Escribe lo que sientes</h3>
+        <p>Escribe qué pasó, cómo te sentiste y qué necesitas en este momento.</p>
+    </div>
+
+    <div class="actividad">
+        <h3>🎵 Escucha música</h3>
+        <p>Busca una canción que te ayude a relajarte o que te ponga de buen ánimo.</p>
+    </div>
+
+    <div class="actividad">
+        <h3>🌸 Tómate un descanso</h3>
+        <p>Levántate, estira tu cuerpo, toma agua y date unos minutos para descansar.</p>
+    </div>
+</section>
+
+<!-- SEGUNDO TEST -->
+<section class="test" id="test">
+    <h2>¿Cómo te sientes hoy?</h2>
+    <p>No hay respuestas correctas o incorrectas. Este pequeño ejercicio te ayudará a reflexionar.</p>
+
+    <label for="pregunta-general1">1. ¿Cómo te has sentido últimamente?</label>
+    <select id="pregunta-general1">
+        <option value="">Selecciona una opción</option>
+        <option value="feliz">Feliz</option>
+        <option value="triste">Triste</option>
+        <option value="estresado">Estresado/a</option>
+        <option value="enojado">Enojado/a</option>
+        <option value="miedo">Con miedo</option>
+        <option value="frustracion">Frustrado/a</option>
+    </select>
+
+    <label for="pregunta-general2">2. ¿Qué es lo que más ocupa tu mente?</label>
+    <select id="pregunta-general2">
+        <option value="">Selecciona una opción</option>
+        <option value="escuela">La escuela y las tareas</option>
+        <option value="familia">Mi familia</option>
+        <option value="amigos">Mis amistades</option>
+        <option value="personal">Situaciones personales</option>
+        <option value="nada">Nada en particular</option>
+    </select>
+
+    <label for="pregunta-general3">3. ¿Has tenido tiempo para ti?</label>
+    <select id="pregunta-general3">
+        <option value="">Selecciona una opción</option>
+        <option value="si">Sí, bastante</option>
+        <option value="poco">Un poco</option>
+        <option value="no">No, casi nada</option>
+    </select>
+
+    <button onclick="evaluarTest()">Ver mi reflexión</button>
+
+    <div id="resultado-test-general" aria-live="polite"></div>
+</section>
+
+<!-- MENSAJE FINAL -->
+<section class="frase">
+    <h2>Un mensaje para ti ♡</h2>
+    <p id="mensaje">No tienes que tener todo resuelto para seguir adelante.</p>
+    <button onclick="cambiarMensaje()">Otro mensaje</button>
+</section>
+
+<footer>
+    <h3>Conecta con tus emociones ♡</h3>
+    <p>Porque tu bienestar también importa.</p>
+    <p>Recuerda: pedir ayuda también es una forma de cuidarte.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
